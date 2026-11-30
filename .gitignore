@@ -1,0 +1,8 @@
+# Image dataset (large; download from https://huggingface.co/datasets/LeonYe/ADPPatches)
+data_1um_bicubic/
+
+# Local environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

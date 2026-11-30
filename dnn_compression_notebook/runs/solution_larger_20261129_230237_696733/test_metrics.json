@@ -1,0 +1,8 @@
+{
+  "checkpoint": "c:\\U of T courses\\CS courses\\ECE1512\\ProjectB\\ECE1512_Student_Project\\dnn_compression_notebook\\runs\\solution_larger_20261129_230237_696733\\best.pt",
+  "mse": 0.0008905700378818437,
+  "psnr": 31.71599054336548,
+  "ssim": 0.9019672349095345,
+  "estimated_bpp": 1.9381124526262283,
+  "loss": 0.0010843812831444666
+}
