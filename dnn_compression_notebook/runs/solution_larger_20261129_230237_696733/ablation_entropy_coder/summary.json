@@ -1,0 +1,50 @@
+{
+  "checkpoint": "C:\\U of T courses\\CS courses\\ECE1512\\ProjectB\\ECE1512_Student_Project\\dnn_compression_notebook\\runs\\solution_larger_20261129_230237_696733\\best_arithmetic.pt",
+  "images": 256,
+  "mean_psnr": 31.71424639970064,
+  "mean_ssim": 0.9019572199322283,
+  "table_training_images": 1024,
+  "rows": [
+    {
+      "coder": "Fixed-length (8 bit/index)",
+      "actual_bpp": 2.0,
+      "ms_per_image": 0.11092578915850027
+    },
+    {
+      "coder": "zlib (provided default)",
+      "actual_bpp": 1.2727508544921875,
+      "ms_per_image": 0.14643906524725026
+    },
+    {
+      "coder": "Adaptive AC, left ctx, prior init",
+      "actual_bpp": 1.5548477172851562,
+      "ms_per_image": 10.002280469961988
+    },
+    {
+      "coder": "AC, left ctx, trained tables",
+      "actual_bpp": 1.1262054443359375,
+      "ms_per_image": 9.527322657049808
+    },
+    {
+      "coder": "AC, up ctx, trained tables",
+      "actual_bpp": 1.115081787109375,
+      "ms_per_image": 9.53212304830231
+    },
+    {
+      "coder": "AC, left+up ctx, trained tables",
+      "actual_bpp": 1.0666122436523438,
+      "ms_per_image": 13.500928126632061
+    },
+    {
+      "coder": "Best of zlib/AC-left/AC-up (codec.compress)",
+      "actual_bpp": 1.0928878784179688,
+      "ms_per_image": 26.818659368473163
+    },
+    {
+      "coder": "Unconditional learned prior (training rate estimate, no file)",
+      "actual_bpp": 1.938114020973444,
+      "ms_per_image": null
+    }
+  ],
+  "rate_definition": "latent payload bytes only; headers and shared model/context tables excluded"
+}

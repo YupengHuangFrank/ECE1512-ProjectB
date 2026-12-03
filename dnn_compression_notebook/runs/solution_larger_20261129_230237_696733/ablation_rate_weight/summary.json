@@ -1,0 +1,46 @@
+[
+  {
+    "rate_weight": 0.0,
+    "checkpoint": "c:\\U of T courses\\CS courses\\ECE1512\\ProjectB\\ECE1512_Student_Project\\dnn_compression_notebook\\runs\\sweep_0.0_20261129_231636_243852\\best.pt",
+    "out_dir": "C:\\U of T courses\\CS courses\\ECE1512\\ProjectB\\ECE1512_Student_Project\\dnn_compression_notebook\\runs\\solution_larger_20261129_230237_696733\\ablation_rate_weight\\lambda_0",
+    "epoch": 40,
+    "actual_bpp": 1.2804183959960938,
+    "mean_psnr": 31.750490471720695,
+    "mean_ssim": 0.9015578594990075,
+    "estimated_bpp": 2.0,
+    "used_codewords": 224
+  },
+  {
+    "rate_weight": 0.0001,
+    "checkpoint": "C:\\U of T courses\\CS courses\\ECE1512\\ProjectB\\ECE1512_Student_Project\\dnn_compression_notebook\\runs\\solution_larger_20261129_230237_696733\\best.pt",
+    "out_dir": "C:\\U of T courses\\CS courses\\ECE1512\\ProjectB\\ECE1512_Student_Project\\dnn_compression_notebook\\runs\\solution_larger_20261129_230237_696733\\ablation_rate_weight\\lambda_0.0001",
+    "epoch": 40,
+    "actual_bpp": 1.2727508544921875,
+    "mean_psnr": 31.71424575150013,
+    "mean_ssim": 0.9019729071296751,
+    "estimated_bpp": 1.938114020973444,
+    "used_codewords": 219
+  },
+  {
+    "rate_weight": 0.001,
+    "checkpoint": "c:\\U of T courses\\CS courses\\ECE1512\\ProjectB\\ECE1512_Student_Project\\dnn_compression_notebook\\runs\\sweep_0.001_20261129_232126_550534\\best.pt",
+    "out_dir": "C:\\U of T courses\\CS courses\\ECE1512\\ProjectB\\ECE1512_Student_Project\\dnn_compression_notebook\\runs\\solution_larger_20261129_230237_696733\\ablation_rate_weight\\lambda_0.001",
+    "epoch": 39,
+    "actual_bpp": 1.1817703247070312,
+    "mean_psnr": 31.387512385845184,
+    "mean_ssim": 0.8983877247665077,
+    "estimated_bpp": 1.9194013690575957,
+    "used_codewords": 208
+  },
+  {
+    "rate_weight": 0.01,
+    "checkpoint": "c:\\U of T courses\\CS courses\\ECE1512\\ProjectB\\ECE1512_Student_Project\\dnn_compression_notebook\\runs\\sweep_0.01_20261129_232627_406675\\best.pt",
+    "out_dir": "C:\\U of T courses\\CS courses\\ECE1512\\ProjectB\\ECE1512_Student_Project\\dnn_compression_notebook\\runs\\solution_larger_20261129_230237_696733\\ablation_rate_weight\\lambda_0.01",
+    "epoch": 40,
+    "actual_bpp": 0.9138259887695312,
+    "mean_psnr": 30.801967814564705,
+    "mean_ssim": 0.890533497557044,
+    "estimated_bpp": 1.8511135536246002,
+    "used_codewords": 147
+  }
+]
