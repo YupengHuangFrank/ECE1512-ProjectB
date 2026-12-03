@@ -1,43 +1,36 @@
-# ECE1512 student project: image restoration and compression
+# ECE1512 Project B: JPEG Restoration and Learned Compression
 
-This folder contains two connected notebook modules and the supplied image dataset. Start with **JPEG restoration** to see how a neural network improves an image *after* compression. Then study **learned compression**, where the encoder, quantizer, entropy coder, and decoder determine the stored representation.
+## Layout
 
-## Folder layout
-
-| Path | Purpose |
+| Path | Contents |
 |---|---|
-| `jpeg_restoration_notebook/JPEG_Restoration_Project.ipynb` | Guided JPEG restoration experiment |
-| `dnn_compression_notebook/ECE1512_ProjectB_Compression_Student.ipynb` | Compression assignment; implement soft quantization TODO 2A–2C |
-| `data_1um_bicubic/{train,val,test}/` | Shared clean image dataset used by both projects: 12,616 train / 1,576 validation / 1,576 test |
-| `img_res_1um_bicubic/` | Original flat image layout, retained for reference; neither notebook requires it |
-| Each notebook's `.py` files | Data loading, models, checks, training, metrics, codecs, and visualization |
+| `jpeg_restoration_notebook/JPEG_Restoration_Student.ipynb` | Part 1: CNN that removes JPEG artifacts |
+| `dnn_compression_notebook/DNN_Compression_Student.ipynb` | Part 2: learned image codec |
+| `data_1um_bicubic/{train,val,test}/` | Shared dataset (12,616 / 1,576 / 1,576) |
 | `requirements.txt` | Dependencies for both notebooks |
 
-The shared split folders contain **hard links** to the original flat image layout, so these two layouts share image bytes. The package is self-contained: all links refer to files inside this folder. Keep the full folder when moving it. If your transfer tool does not preserve hard links, it may make separate copies and use more disk space.
+## Run
 
-## Setup
-
-From this folder, create an environment and install dependencies:
-
-```bash
+```powershell
 python -m venv .venv
-source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m jupyter lab
 ```
 
-Open each notebook **from its own module folder** so its relative paths resolve. In a hosted notebook environment, upload the whole project folder, select a suitable runtime, and set `PROJECT_DIR` in the first setup cell if needed. A GPU speeds up training; both notebooks have small starting presets.
+Open each notebook from its own folder and run all cells in order. A GPU is recommended. Outputs go to `<notebook folder>/runs/`.
 
-## Module 1 — JPEG restoration
+## Part 1: JPEG Restoration
 
-Open `jpeg_restoration_notebook/JPEG_Restoration_Project.ipynb`. It reads `../data_1um_bicubic`. The prepared datasets. The notebook's default full preset trains a compact residual CNN and compares raw JPEG and the spatial-loss CNN.
+- **Implemented:** L1 loss, PSNR, Gaussian SSIM, and the training step (zero grad, forward, loss).
+- **Trains** three residual CNNs (3 epochs each) on JPEG qualities Q10–50, Q10/30/50, and Q10–30.
+- **Evaluates** on the test set at Q10–50: PSNR/SSIM vs. raw JPEG, plus visual comparisons.
+- **Settings:** `TRAIN_MODELS = False` reuses the checkpoints in `runs/`.
 
-The CNN receives a JPEG-decoded image and predicts a correction. Interpret results accordingly.
+## Part 2: Learned Compression
 
-## Module 2 — learned image compression
-
-Open `dnn_compression_notebook/ECE1512_ProjectB_Compression_Student.ipynb`. Complete **TODO**. The helper code supplies the encoder, decoder, hard quantization, training loop, file codec, and JPEG comparison.
-
-The encoder produces a grid of latent vectors. Hard quantization maps each vector to a **codebook index**; the index grid is what gets compressed. The provided codec packs indices and uses zlib, or chooses a smaller arithmetic-coded index payload when training-derived context tables are available. The decoder needs the matching shared checkpoint and codebook. The student notebook fits those context tables from training images after selecting a checkpoint.
-
-Report PSNR, SSIM, and BPP separately. 
+- **Implemented:** soft vector quantization (distances via matmul, softmax over codewords, weighted codebook), PSNR, and SSIM.
+- **Trains** an encoder/codebook/decoder (`MODE = 'larger'`, 40 epochs, 256 codewords, straight-through), starting from a warm-start codebook.
+- **Tunes** the rate weight on validation (0, 0.001, 0.01) and plots PSNR against estimated BPP.
+- **Evaluates** test PSNR/SSIM/BPP, writes real compressed files (zlib or arithmetic coding with fitted context tables), and compares them with JPEG.
+- **Settings:** `REUSE_CHECKPOINT = '<path>/best.pt'` skips training; `RUN_SWEEP = False` skips the sweep.
